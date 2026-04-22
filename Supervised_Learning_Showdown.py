@@ -9,32 +9,32 @@ from sklearn.metrics import mean_squared_error, r2_score, accuracy_score
 
 # ======================================================
 # 1. REGRESSION: The Regularization Battle (Ridge vs Lasso)
-# Lecture Context: Ridge uses l2 penalty [cite: 59], Lasso uses l1 [cite: 78]
+# Lecture Context: Ridge uses L2 penalty, Lasso uses L1
 # ======================================================
-# Data from Dr. Paul's lecture [cite: 40, 201]
+# Data from Dr. Paul's lecture
 X_reg = np.array([800, 1000, 1200, 1500, 1800]).reshape(-1, 1)
 y_reg = np.array([200, 250, 300, 350, 400])
 
-# Introducing a high-degree polynomial to test overfitting [cite: 53]
-# Challenge: Change 'alpha' (lambda in lecture) to see how coefficients shrink [cite: 60, 80]
-ridge = Ridge(alpha=50) 
+# Introducing a high-degree polynomial to test overfitting
+# Challenge: Change 'alpha' (lambda in lecture) to see how coefficients shrink
+ridge = Ridge(alpha=50)
 lasso = Lasso(alpha=10)
 
 ridge.fit(X_reg, y_reg)
 lasso.fit(X_reg, y_reg)
 
-print(f"Ridge Coefficients: {ridge.coef_}") # Result: Smaller slope than OLS [cite: 72]
-print(f"Lasso Coefficients: {lasso.coef_}") # Result: May shrink some to zero [cite: 82, 91]
+print(f"Ridge Coefficients: {ridge.coef_}")  # Result: Smaller slope than OLS
+print(f"Lasso Coefficients: {lasso.coef_}")  # Result: May shrink some to zero
 
 # ======================================================
 # 2. SVM: Exploring the Kernel Trick
-# Lecture Context: Mapping to higher dimensions [cite: 360]
+# Lecture Context: Mapping to higher dimensions
 # ======================================================
-# Using the 2D sample points from the lecture [cite: 374]
+# Using the 2D sample points from the lecture
 X_svm = np.array([[1, 2], [2, 3], [3, 3], [4, 1]])
-y_svm = np.array([1, 1, -1, -1]) # Labels: +1 and -1 [cite: 322]
+y_svm = np.array([1, 1, -1, -1])  # Labels: +1 and -1
 
-# Challenge: Toggle between 'linear', 'poly', and 'rbf' [cite: 364, 365, 366]
+# Challenge: Toggle between 'linear', 'poly', and 'rbf'
 svm_linear = SVC(kernel='linear', C=1.0)
 svm_rbf = SVC(kernel='rbf', gamma=0.7)
 
@@ -43,16 +43,16 @@ svm_rbf.fit(X_svm, y_svm)
 
 # ======================================================
 # 3. k-NN: The "Voting" Visualization
-# Lecture Context: Majority vote based on k-nearest neighbors [cite: 569]
+# Lecture Context: Majority vote based on k-nearest neighbors
 # ======================================================
-# New point P = (3, 2.5) from numerical example [cite: 595]
+# New point P = (3, 2.5) from numerical example
 P_new = np.array([[3, 2.5]])
 
-knn = KNeighborsClassifier(n_neighbors=3) # Based on k=3 example [cite: 601]
+knn = KNeighborsClassifier(n_neighbors=3)  # Based on k=3 example
 knn.fit(X_svm, y_svm)
 prediction = knn.predict(P_new)
 
-print(f"k-NN Prediction for point (3, 2.5): {prediction}") # Should yield '+' [cite: 602]
+print(f"k-NN Prediction for point (3, 2.5): {prediction}")  # Should yield '+'
 
 # ======================================================
 # 4. PLOTTING FUNCTION: Visualizing the Decision Boundaries
@@ -72,4 +72,4 @@ def plot_decision_boundaries(X, y, model, title):
     plt.show()
 
 # Run visualization for SVM
-plot_decision_boundaries(X_svm, y_svm, svm_linear, "SVM Linear Boundary [cite: 407]")
+plot_decision_boundaries(X_svm, y_svm, svm_linear, "SVM Linear Boundary")
